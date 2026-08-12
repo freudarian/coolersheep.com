@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CoolerSheep</title>
+<link rel="stylesheet" href="css/sheepstyle.css">
+<script type="text/javascript">
+        var counterVal = 0;
+        function incrementClick() {
+            updateDisplay(++counterVal);
+            document.getElementById('sound1').play();
+            var sheepImage = document.querySelector("[name='Cooler Sheep']");
+            sheepImage.classList.add("jump");
+            sheepImage.addEventListener('animationend', function() {
+                sheepImage.classList.remove("jump");
+            });
+        }
+
+
+        function updateDisplay(val) {
+
+            document.getElementById("counter-label").innerHTML = val;
+        }
+
+    </script>
+</head>
+
+<body>
+<header>
+  <h1>Be Cooler Sheep</h1>
+</header>
+<section>
+  <div class="holder">
+    <h3>Hiya!</h3>
+    <p>Ya've stumbled upon the website of Cooler Sheep. 'Tis a label I fancy for craftin' mobile applications and games, that might tickle yer fancy, be of use, or both, or nary a bit. The aim 'ere is to churn out cool stuff, the likes that cool folk, such as yerself, take a shine to.</p>
+    <p>Much obliged for takin' a moment to have a gander. I plan to fluff up the website in due course. For now, though, me focus is on developing a couple o' applications and a mobile game.</p>
+    <p>Be wary out there in the wide, wide world and do trot back soon.</p>
+    <center>
+      <p id="signature">Don't Worry, Be Happy Sheep</p>
+      <audio id="sound1" src="sound/beeh-louder.mp3" preload="auto"></audio>
+      <img src="images/coolersheep.gif" alt="Cooler Sheep" name="Cooler Sheep" onclick="incrementClick();" />
+      <h3 id="counter-label">0</h3>
+    </center>
+  </div>
+</section>
+<footer class="footer">
+    <span class="copy">Build with &hearts; for coding.</span>
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var currentYear = new Date().getFullYear();
+        var copyElement = document.querySelector(".copy");
+        copyElement.innerHTML = "&copy;" + currentYear + ". " + copyElement.innerHTML;
+    });
+    </script>
+</footer>
+</body>
+</html>
