@@ -1,59 +1,385 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>CoolerSheep</title>
-<link rel="stylesheet" href="css/sheepstyle.css">
-<script type="text/javascript">
-        var counterVal = 0;
-        function incrementClick() {
-            updateDisplay(++counterVal);
-            document.getElementById('sound1').play();
-            var sheepImage = document.querySelector("[name='Cooler Sheep']");
-            sheepImage.classList.add("jump");
-            sheepImage.addEventListener('animationend', function() {
-                sheepImage.classList.remove("jump");
-            });
-        }
+<title>Cooler Sheep — apps, games an' other useful nonsense</title>
+<meta name="description" content="Cooler Sheep is a wee label for craftin' mobile applications, web tools an' games. Made in the Netherlands, narrated by a sheep." />
+<meta name="theme-color" content="#a0e200" />
 
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Cooler Sheep" />
+<meta property="og:description" content="A wee label for craftin' mobile applications, web tools an' games. Made by a sheep, more or less." />
+<meta property="og:url" content="https://www.coolersheep.com/" />
+<meta property="og:image" content="https://www.coolersheep.com/android-chrome-512x512.png" />
+<meta name="twitter:card" content="summary_large_image" />
 
-        function updateDisplay(val) {
+<link rel="canonical" href="https://www.coolersheep.com/" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="stylesheet" href="css/sheepstyle.css" />
 
-            document.getElementById("counter-label").innerHTML = val;
-        }
-
-    </script>
+<!-- Set the pasture's lighting before first paint, so nowt flashes white. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("cs-theme");
+      if (t === "light" || t === "dark") {
+        document.documentElement.setAttribute("data-theme", t);
+      }
+    } catch (e) {}
+  })();
+</script>
 </head>
 
 <body>
-<header>
-  <h1>Be Cooler Sheep</h1>
-</header>
-<section>
-  <div class="holder">
-    <h3>Hiya!</h3>
-    <p>Ya've stumbled upon the website of Cooler Sheep. 'Tis a label I fancy for craftin' mobile applications and games, that might tickle yer fancy, be of use, or both, or nary a bit. The aim 'ere is to churn out cool stuff, the likes that cool folk, such as yerself, take a shine to.</p>
-    <p>Much obliged for takin' a moment to have a gander. I plan to fluff up the website in due course. For now, though, me focus is on developing a couple o' applications and a mobile game.</p>
-    <p>Be wary out there in the wide, wide world and do trot back soon.</p>
-    <center>
-      <p id="signature">Don't Worry, Be Happy Sheep</p>
-      <audio id="sound1" src="sound/beeh-louder.mp3" preload="auto"></audio>
-      <img src="images/coolersheep.gif" alt="Cooler Sheep" name="Cooler Sheep" onclick="incrementClick();" />
-      <h3 id="counter-label">0</h3>
-    </center>
+<a class="skip-link" href="#main">Skip to the good bit</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top">
+      <img class="pixel" src="images/sheep.png" alt="" width="40" />
+      <span>Cooler Sheep</span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#marks">Marks</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="Hush the sheep">🔊</button>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch the pasture lighting">☾</button>
   </div>
-</section>
-<footer class="footer">
-    <span class="copy">Build with &hearts; for coding.</span>
-    <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        var currentYear = new Date().getFullYear();
-        var copyElement = document.querySelector(".copy");
-        copyElement.innerHTML = "&copy;" + currentYear + ". " + copyElement.innerHTML;
-    });
-    </script>
+</header>
+
+<main id="main">
+
+  <!-- ================================================================ hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Grazin' since 2024</p>
+        <h1>Be Cooler Sheep</h1>
+        <p class="hero__lead">
+          Ya've stumbled upon the website of Cooler Sheep. 'Tis a label I fancy for
+          craftin' mobile applications, web tools an' games — the sort that might
+          tickle yer fancy, be of genuine use, or both, or nary a bit. The aim 'ere
+          is to churn out cool stuff, the likes that cool folk, such as yerself,
+          take a shine to.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects">Have a gander at the flock</a>
+          <a class="btn" href="#about">Who's this sheep, then?</a>
+        </div>
+      </div>
+
+      <div class="sheep-stage">
+        <p class="signature">Don't Worry,<br />Be Happy Sheep</p>
+
+        <audio id="beeh" src="sound/beeh-louder.mp3" preload="auto"></audio>
+
+        <button class="sheep-btn" id="sheep-button" type="button" aria-label="Beeh at the sheep">
+          <img class="pixel" id="sheep-image" src="images/coolersheep.gif" alt="The Cooler Sheep. Give it a prod." />
+        </button>
+
+        <p class="counter" id="counter">
+          <span class="counter__value" id="counter-value">0</span>
+          <span class="counter__label">beehs</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ projects -->
+  <section class="section section--tint" id="projects">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <h2>Things I've built</h2>
+        <p>
+          Every one o' these started as an itch I couldn't reach. Some are proper
+          grown-up software. One counts to a million. I'll let ya guess which.
+        </p>
+      </header>
+
+      <ul class="cards">
+
+        <li class="card reveal">
+          <div class="card__top">
+            <span class="card__logo"><img src="images/projects/mindflowr.png" alt="" /></span>
+            <div>
+              <h3>MindFlowr</h3>
+              <p class="card__meta">Web app · PWA</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <p>
+              An endless field for yer thoughts. Drag a bud off a topic an' watch a
+              subtopic sprout; drop it on another an' the two are tied together.
+              Everythin' stays in yer own browser 'less ya deliberately open the gate
+              an' invite a mate in over peer-to-peer. No accounts, no snoopin'.
+            </p>
+          </div>
+          <ul class="tags">
+            <li>mind maps</li><li>offline</li><li>P2P collab</li><li>IndexedDB</li>
+          </ul>
+          <a class="card__link" href="https://mindflowr.app/" target="_blank" rel="noopener">mindflowr.app</a>
+        </li>
+
+        <li class="card reveal">
+          <div class="card__top">
+            <span class="card__logo"><img src="images/projects/siteowl.svg" alt="" /></span>
+            <div>
+              <h3>SiteOwl</h3>
+              <p class="card__meta">SaaS · Uptime monitorin'</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <p>
+              An owl what never blinks. It watches yer websites an' APIs round the
+              clock, keeps a tally o' every incident, an' hoots straight into yer
+              inbox the moment somethin' keels over. Runs happily on plain old shared
+              hostin' — no daemons, no fuss.
+            </p>
+          </div>
+          <ul class="tags">
+            <li>PHP 8.3</li><li>MySQL</li><li>incidents</li><li>alerts</li>
+          </ul>
+          <a class="card__link" href="https://siteowl.app" target="_blank" rel="noopener">siteowl.app</a>
+        </li>
+
+        <li class="card reveal">
+          <div class="card__top">
+            <span class="card__logo"><img src="images/projects/woolkey.png" alt="" /></span>
+            <div>
+              <h3>WoolKey</h3>
+              <p class="card__meta">Web app · Password generator</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <p>
+              Strong passwords, spun thick as winter wool. Every one is made right
+              there in yer own browser an' nary a single one wanders off to a server.
+              There's an agent API an' all, for them as would rather have a script do
+              the spinnin'.
+            </p>
+          </div>
+          <ul class="tags">
+            <li>crypto</li><li>PWA</li><li>agent API</li><li>no server</li>
+          </ul>
+          <a class="card__link" href="https://woolkey.com" target="_blank" rel="noopener">woolkey.com</a>
+        </li>
+
+        <li class="card reveal">
+          <div class="card__top">
+            <span class="card__logo"><img src="images/projects/milliontracker.png" alt="" /></span>
+            <div>
+              <h3>MillionTracker</h3>
+              <p class="card__meta">Android · Silly but honest</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <p>
+              Count. To a million. That's the whole of it, an' I'll not pretend
+              otherwise. Yer tally is kept safe on yer own device, so shuttin' the app
+              costs ya nowt, an' there's a proper celebration waitin' at the end.
+              Should ya get there, do write in. I'd dearly like to know.
+            </p>
+          </div>
+          <ul class="tags">
+            <li>React Native</li><li>Expo</li><li>TypeScript</li><li>offline</li>
+          </ul>
+          <a class="card__link" href="https://play.google.com/store/apps/details?id=com.coolersheep.millionTracker" target="_blank" rel="noopener">Get it on Google Play</a>
+        </li>
+
+        <li class="card reveal">
+          <div class="card__top">
+            <span class="card__logo"><img class="pixel" src="images/sheep.png" alt="" /></span>
+            <div>
+              <h3>BillMeister</h3>
+              <p class="card__meta">Platform · Financial wellbein'</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <p>
+              A calmer way o' lookin' at yer money, built browser-first. Website, CMS,
+              API, translations an' design system all grazin' in the one paddock. This
+              is the big serious one — I wore a tie for it an' everythin'.
+            </p>
+          </div>
+          <ul class="tags">
+            <li>Next.js</li><li>Payload CMS</li><li>React</li><li>PostgreSQL</li>
+          </ul>
+          <a class="card__link" href="https://billmeister.io" target="_blank" rel="noopener">billmeister.io</a>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- =============================================================== marks -->
+  <section class="section" id="marks">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <h2>Marks I've drawn</h2>
+        <p>
+          Logos, icons an' little wordmarks. I've a soft spot for a mark ya could
+          scratch into a fence post an' still recognise from t'other side o' the field.
+        </p>
+      </header>
+
+      <ul class="logo-grid">
+
+        <li>
+          <figure class="logo-tile reveal">
+            <img class="pixel" src="images/coolersheep.png" alt="The Cooler Sheep logo" />
+            <figcaption>Cooler Sheep</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <figure class="logo-tile reveal">
+            <img src="images/projects/siteowl.svg" alt="The SiteOwl logo" />
+            <figcaption>SiteOwl</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <figure class="logo-tile reveal">
+            <img src="images/projects/woolkey.png" alt="The WoolKey logo" />
+            <figcaption>WoolKey</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <figure class="logo-tile reveal">
+            <img src="images/projects/milliontracker.png" alt="The MillionTracker logo" />
+            <figcaption>MillionTracker</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <figure class="logo-tile reveal">
+            <img src="images/projects/mindflowr.png" alt="The MindFlowr logo" />
+            <figcaption>MindFlowr</figcaption>
+          </figure>
+        </li>
+
+        <!-- Empty pens, waitin' on artwork. Swap the <figure> for the pattern
+             above once ya drop a file into images/logos/. -->
+        <li>
+          <figure class="logo-tile logo-tile--empty reveal">
+            <img class="pixel sheep-ghost" src="images/sheep.png" alt="" />
+            <figcaption>Empty pen</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <figure class="logo-tile logo-tile--empty reveal">
+            <img class="pixel sheep-ghost" src="images/sheep.png" alt="" />
+            <figcaption>Empty pen</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <figure class="logo-tile logo-tile--empty reveal">
+            <img class="pixel sheep-ghost" src="images/sheep.png" alt="" />
+            <figcaption>Empty pen</figcaption>
+          </figure>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- =============================================================== about -->
+  <section class="section section--tint" id="about">
+    <div class="wrap about">
+      <div class="prose reveal">
+        <header class="section__head">
+          <h2>About the sheep</h2>
+        </header>
+        <p>
+          Cooler Sheep is a wee label out o' the Netherlands. It exists 'cause I kept
+          havin' ideas at inconvenient hours an' needed somewhere to put 'em. What
+          comes out is apps, web tools an' the odd game — built slow, built proper,
+          an' built without a tracker in sight.
+        </p>
+        <p>
+          I've a fondness for software that keeps its business to itself. Most o' what
+          ya'll find above runs entirely in yer own browser or on yer own device. No
+          accounts where none are needed, no analytics quietly countin' yer steps, an'
+          certainly nowt sold on to anyone. Ya came for the thing; ya should get the
+          thing.
+        </p>
+        <p>
+          I draw the logos an' all, write the copy, an' occasionally shout at a build
+          pipeline until it behaves. 'Tis a one-sheep operation, which explains both
+          the charm an' the release schedule.
+        </p>
+        <p>
+          Be wary out there in the wide, wide world — an' do trot back soon.
+        </p>
+      </div>
+
+      <ul class="facts reveal">
+        <li>
+          <span class="k">Grazin' from</span>
+          <span class="v">The Netherlands</span>
+        </li>
+        <li>
+          <span class="k">Head count</span>
+          <span class="v">One sheep</span>
+        </li>
+        <li>
+          <span class="k">Trackers</span>
+          <span class="v">Nary a one</span>
+        </li>
+        <li>
+          <span class="k">Favourite sound</span>
+          <span class="v">Beeh</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================= contact -->
+  <section class="section" id="contact">
+    <div class="wrap contact reveal">
+      <h2>Say hello</h2>
+      <p>
+        Got an idea, a bug, a kind word, or a complaint about the noise? The pasture
+        gate's open. I read every message, eventually.
+      </p>
+      <div class="link-row">
+        <a class="btn btn--primary" data-email data-email-text href="#">support@coolersheep.com</a>
+        <a class="btn" href="https://mindflowr.app/" target="_blank" rel="noopener">MindFlowr</a>
+        <a class="btn" href="https://woolkey.com" target="_blank" rel="noopener">WoolKey</a>
+        <a class="btn" href="https://siteowl.app" target="_blank" rel="noopener">SiteOwl</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <img class="pixel" src="images/sheep.png" alt="" width="34" />
+    <p class="copy">&copy; <span data-year>2026</span> Cooler Sheep. Build with &hearts; for coding.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="privacy-statement.html">Privacy statement</a>
+      <a data-email href="#">Contact</a>
+      <a href="#top">Back to the top o' the hill</a>
+    </nav>
+  </div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/sheep.js"></script>
 </body>
 </html>
