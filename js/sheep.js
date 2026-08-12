@@ -185,12 +185,18 @@
       paint();
 
       if (audio && !muted) {
-        audio.currentTime = 0;
-        var played = audio.play();
-        if (played && typeof played.catch === "function") {
-          played.catch(function () {
-            /* browser refused autoplay — the jump still works */
-          });
+        /* Seeking throws if the file never loaded (404, or a
+           `media-src` CSP blocking it). Never let that stop the jump. */
+        try {
+          audio.currentTime = 0;
+          var played = audio.play();
+          if (played && typeof played.catch === "function") {
+            played.catch(function (err) {
+              console.warn("Cooler Sheep: the beeh would not play.", err);
+            });
+          }
+        } catch (err) {
+          console.warn("Cooler Sheep: the beeh would not play.", err);
         }
       }
 

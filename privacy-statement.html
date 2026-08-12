@@ -15,16 +15,7 @@
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="stylesheet" href="css/sheepstyle.css" />
 
-<script>
-  (function () {
-    try {
-      var t = localStorage.getItem("cs-theme");
-      if (t === "light" || t === "dark") {
-        document.documentElement.setAttribute("data-theme", t);
-      }
-    } catch (e) {}
-  })();
-</script>
+<script src="js/theme-init.js"></script>
 </head>
 
 <body>
@@ -106,7 +97,7 @@
         <a data-email data-email-text href="#">support@coolersheep.com</a>.
       </p>
 
-      <p style="margin-top:2.5rem">
+      <p class="doc__back">
         <a class="btn" href="index.html">← Back to the pasture</a>
       </p>
     </article>

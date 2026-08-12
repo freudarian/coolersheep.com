@@ -23,16 +23,7 @@
 <link rel="stylesheet" href="css/sheepstyle.css" />
 
 <!-- Set the pasture's lighting before first paint, so nowt flashes white. -->
-<script>
-  (function () {
-    try {
-      var t = localStorage.getItem("cs-theme");
-      if (t === "light" || t === "dark") {
-        document.documentElement.setAttribute("data-theme", t);
-      }
-    } catch (e) {}
-  })();
-</script>
+<script src="js/theme-init.js"></script>
 </head>
 
 <body>
