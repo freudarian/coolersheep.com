@@ -1,0 +1,76 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# Dependencies
+node_modules/
+
+# Expo build output
+.expo/
+dist/
+web-build/
+
+# Android build artifacts
+/android/
+
+# Native build artifacts and credentials
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro bundler cache
+.metro-health-check*
+
+# TypeScript
+*.tsbuildinfo
+
+# Debug logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Test output
+coverage/
+.vs
+
+# Environment variables
+.env
+.env*.local
+.env.example
+
+# macOS system files
+.DS_Store
+
+# IDE/editor folders
+.vscode/
+.idea/
+.vs/
+
+# AI temp folders
+.claude/
+.codex/
+
+# Docker override (optional)
+docker-compose.override.yml
+
+# Backup and patch files
+*.patch
+*.diff
+.zip
+
+# Expo preview screenshots (optional)
+*.preview.png
+
+# Yarn 4 (Berry)
+.yarn/*
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
+.install-state.gz
+
+# Logs
+.log
+eas-build.log
