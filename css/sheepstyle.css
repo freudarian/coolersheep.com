@@ -30,6 +30,7 @@
    -------------------------------------------------------------------------- */
 
 :root {
+  color-scheme: light dark;
   /* palette */
   --bg: #eef4df;
   --bg-alt: #e3ecd0;
@@ -83,7 +84,12 @@
   }
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0e1309;
   --bg-alt: #141b0e;
   --surface: #1b2413;
@@ -111,7 +117,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -436,71 +442,12 @@ p:last-child {
   margin: 0;
 }
 
-.counter {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  background: var(--surface);
-  border: var(--border) solid var(--line);
-  border-radius: 999px;
-  padding: 0.4rem 1.1rem;
-  box-shadow: var(--shadow-hard-sm);
-}
-
-.counter__value {
-  font-family: var(--font-mono);
-  font-size: 1.5rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.counter__label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.counter.is-popped {
-  animation: pop 0.35s var(--ease-boing);
-}
-
-/* Milestone toast */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 1.5rem;
-  translate: -50% 0;
-  z-index: 80;
-  max-width: min(92vw, 30rem);
-  background: var(--accent-loud);
-  color: var(--accent-ink);
-  border: var(--border) solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-hard);
-  padding: 0.85rem 1.15rem;
-  font-weight: 700;
-  text-align: center;
-  opacity: 0;
-  translate: -50% 1.5rem;
-  pointer-events: none;
-  transition: opacity 0.25s ease, translate 0.35s var(--ease-boing);
-}
-
-.toast.is-visible {
-  opacity: 1;
-  translate: -50% 0;
-}
-
-/* Sheep that wander in at milestones */
-.stray {
-  position: fixed;
-  bottom: 0;
-  z-index: 40;
-  width: 56px;
-  pointer-events: none;
-  animation: wander linear forwards;
+.play-link {
+  justify-content: center;
+  padding: 0.55rem 2rem;
+  gap: 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 800;
 }
 
 /* --------------------------------------------------------------------------
@@ -537,7 +484,7 @@ p:last-child {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
   gap: 1.5rem;
   list-style: none;
   margin: 0;
@@ -633,13 +580,106 @@ p:last-child {
 }
 
 .card__link::after {
-  content: " \2192";
+  content: "\2192";
+  margin-left: 0.3em;
   display: inline-block;
   transition: translate 0.18s ease;
 }
 
-.card__link:hover::after {
+.project-link:is(:hover, :focus-visible) .card__link::after {
   translate: 4px 0;
+}
+
+.card__status {
+  width: fit-content;
+  padding: 0.3rem 0.75rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+/* Keep the six other apps in complete rows below the newest one. */
+@media (min-width: 684px) {
+  .card--lead {
+    grid-column: 1 / -1;
+  }
+
+  .card--lead .card {
+    display: grid;
+    grid-template-columns: minmax(16.5rem, 1fr) 2fr;
+    column-gap: 1.5rem;
+    align-items: center;
+  }
+
+  .card--lead .card__link {
+    grid-area: 2 / 1;
+    justify-self: start;
+    margin-left: calc(60px + 0.9rem);
+  }
+}
+
+/* Links that cover an entire project card or logo tile. */
+.project-link {
+  display: grid;
+  height: 100%;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.project-link:is(:hover, :focus-visible) :is(h3, figcaption) {
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+/* Game previews */
+.games {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+.game {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.game__frame {
+  overflow: hidden;
+  border-bottom: var(--border) solid var(--line);
+}
+
+.game__frame img {
+  width: 100%;
+}
+
+/* Frame the trains without the editor controls around the edges. */
+.game__railway {
+  transform: scale(1.46);
+  transform-origin: 49% 76%;
+}
+
+.game__copy {
+  padding: clamp(1rem, 3vw, 1.4rem);
+  font-size: 0.98rem;
+}
+
+.game__heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.game__heading h3 {
+  font-size: clamp(1.65rem, 3vw, 2rem);
+}
+
+#games {
+  padding-bottom: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -648,7 +688,7 @@ p:last-child {
 
 .logo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
   list-style: none;
   margin: 0;
@@ -680,8 +720,21 @@ p:last-child {
 }
 
 .logo-tile img {
-  max-height: 76px;
-  width: auto;
+  height: 76px;
+  object-fit: contain;
+}
+
+/* SiteOwl's pale tagline needs a dark background in both themes. */
+.siteowl-logo {
+  background: #141b0e;
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+
+.logo-tile .siteowl-logo {
+  width: 221px;
+  height: auto;
+  padding: clamp(6px, 1vw, 10px);
 }
 
 .logo-tile figcaption {
@@ -690,25 +743,6 @@ p:last-child {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
-}
-
-/* Empty slots waiting for artwork */
-.logo-tile--empty {
-  background: repeating-linear-gradient(
-    45deg,
-    var(--bg-alt),
-    var(--bg-alt) 10px,
-    var(--surface) 10px,
-    var(--surface) 20px
-  );
-  border-style: dashed;
-  box-shadow: none;
-  color: var(--muted);
-}
-
-.logo-tile--empty .sheep-ghost {
-  width: 44px;
-  opacity: 0.4;
 }
 
 /* --------------------------------------------------------------------------
@@ -890,27 +924,6 @@ p:last-child {
   }
 }
 
-@keyframes pop {
-  0% {
-    transform: scale(1);
-  }
-  45% {
-    transform: scale(1.14);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes wander {
-  from {
-    transform: translateX(-90px) scaleX(1);
-  }
-  to {
-    transform: translateX(calc(100vw + 90px)) scaleX(1);
-  }
-}
-
 /* Scroll reveal */
 .reveal {
   opacity: 0;
@@ -947,27 +960,69 @@ p:last-child {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
+  .logo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 104px;
+  }
+
   .site-header__inner {
     flex-wrap: wrap;
-    row-gap: 0.5rem;
+    gap: 0.5rem;
   }
 
   .nav {
     order: 3;
     width: 100%;
-    overflow-x: auto;
-    justify-content: flex-start;
-    padding-bottom: 0.25rem;
-    scrollbar-width: none;
+    justify-content: space-between;
+    gap: 0;
   }
 
-  .nav::-webkit-scrollbar {
-    display: none;
+  .nav a {
+    padding-inline: clamp(0.35rem, 2vw, 0.55rem);
+    font-size: clamp(0.8rem, 3.8vw, 0.88rem);
   }
 
   .brand span {
     display: inline;
+  }
+
+  .logo-grid {
+    gap: 0.9rem;
+  }
+
+  .logo-tile {
+    padding: 0.75rem 0.4rem;
+    min-height: 145px;
+  }
+
+  .logo-tile figcaption {
+    font-size: clamp(0.68rem, 3vw, 0.8rem);
+  }
+}
+
+@media (max-width: 370px) {
+  .brand {
+    gap: 0.35rem;
+    font-size: 1.15rem;
+  }
+
+  .card:not(.game) {
+    padding: 1rem;
+  }
+
+  .card__top {
+    gap: 0.6rem;
+  }
+
+  .card__logo {
+    width: 52px;
+    height: 52px;
   }
 }
 
@@ -992,10 +1047,6 @@ p:last-child {
     opacity: 1;
     transform: none;
   }
-
-  .stray {
-    display: none;
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1004,9 +1055,7 @@ p:last-child {
 
 @media print {
   .site-header,
-  .sheep-stage,
-  .toast,
-  .stray {
+  .sheep-stage {
     display: none;
   }
 

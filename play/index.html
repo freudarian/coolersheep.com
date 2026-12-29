@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#429ee6">
+  <title>The Great Sheep Escape · Cooler Sheep</title>
+  <meta name="description" content="Leap over hedges, clear the brook and escape the farm in 12 levels. Play The Great Sheep Escape on your phone or computer.">
+  <link rel="canonical" href="https://www.coolersheep.com/play/">
+  <link rel="icon" href="../images/sheep.png">
+  <link rel="stylesheet" href="game.css">
+  <link rel="preload" href="../images/sheep.png" as="image">
+  <link rel="preload" href="sheep-model-A-up.png" as="image">
+  <script type="module" src="game.js?v=20261226.6"></script>
+</head>
+<body data-mode="home">
+  <main>
+    <canvas id="farm" tabindex="0" aria-label="Farm race. Up arrow, Space, click or tap to jump. Hold to jump higher. Hold Left to slow down or Right to run faster."></canvas>
+    <nav aria-label="Game controls">
+      <a class="icon home" href="../" aria-label="Back to Cooler Sheep">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v3H7v2H5v1h10v3H5v1h2v2h2v2H6v-2H4v-2H2V9H0V7h2V5h2V3h3z"/></svg>
+        <span>Cooler Sheep</span>
+      </a>
+      <button class="icon" id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Sound">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M1 6h3V4h2V2h2v12H6v-2H4v-2H1z"/>
+          <path class="on" d="M10 5h1v1h1v4h-1v1h-1zm2-3h1v1h1v2h1v6h-1v2h-1v1h-1v-2h1V4h-1z"/>
+          <path class="off" d="M10 5h2v2h1V5h2v2h-1v2h1v2h-2V9h-1v2h-2V9h1V7h-1z"/>
+        </svg>
+      </button>
+      <button class="icon" id="expand" type="button" aria-label="Full screen" title="Full screen" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v2H3v4H1zm8 0h6v6h-2V3H9zM1 9h2v4h4v2H1zm12 0h2v6H9v-2h4z"/></svg>
+      </button>
+      <button class="icon" id="pause" type="button" aria-label="Pause" title="Pause (P)" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zm6 0h4v12H9z"/></svg>
+      </button>
+    </nav>
+    <header id="hud" hidden>
+      <div><span id="level"></span><strong id="place"></strong></div>
+      <progress id="progress" value="0" max="1" aria-label="Level progress"></progress>
+      <span id="pace" hidden></span>
+    </header>
+    <section id="welcome" aria-label="Start game">
+      <h1>
+        <span class="sr">The Great Sheep Escape</span>
+        <canvas id="title" aria-hidden="true"></canvas>
+      </h1>
+      <div class="actions">
+        <button id="start" type="button" class="primary" disabled>
+          <svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0h2v1h2v1h2v1h2v2h2v2H8v2H6v1H4v1H2v1H0z"/></svg>
+          <span>Loading…</span>
+        </button>
+        <div class="choices">
+          <button id="over" type="button" hidden>Start over</button>
+          <button id="levels" type="button" disabled>
+            <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M0 0h5v5H0zm6 0h5v5H6zM0 6h5v5H0zm6 0h5v5H6z"/></svg>
+            Levels
+          </button>
+        </div>
+      </div>
+    </section>
+    <div id="overlay" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+        <p id="kicker"></p>
+        <h2 id="heading"></h2>
+        <div class="actions" id="options"></div>
+      </section>
+    </div>
+    <button class="speed" id="slower" type="button" aria-label="Hold to slow down" hidden>←</button>
+    <button class="speed" id="faster" type="button" aria-label="Hold to speed up" hidden>→</button>
+    <button id="jump" type="button" class="primary" aria-label="Jump" hidden>
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M6 0h2v2h2v2h2v2h2v2h-4V6H9v8H5V6H4v2H0V6h2V4h2V2h2z"/></svg>
+      Jump
+    </button>
+    <p id="hint">
+      <span class="keys"><kbd>↑</kbd><kbd>Space</kbd>or click to jump</span>
+      <span class="touch">Tap to jump</span>
+      <i></i> Hold to jump higher
+      <i class="keys"></i>
+      <span class="keys"><kbd>←</kbd>Slower &nbsp; <kbd>→</kbd>Faster</span>
+    </p>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <noscript>Turn on JavaScript to play The Great Sheep Escape.</noscript>
+  </main>
+  <audio id="bleat" src="../sound/beeh.mp3" preload="auto"></audio>
+</body>
+</html>

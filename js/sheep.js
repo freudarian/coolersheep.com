@@ -1,13 +1,12 @@
 /* ==========================================================================
    Cooler Sheep — behaviour
-   Theme, the clickable sheep, milestones, and a bit of scroll polish.
+   Theme, the clickable sheep and a bit of scroll polish.
    ========================================================================== */
 
 (function () {
   "use strict";
 
   var STORE_THEME = "cs-theme";
-  var STORE_BEEHS = "cs-beehs";
   var STORE_MUTE = "cs-muted";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -94,7 +93,16 @@
       );
     }
 
+    function syncSound() {
+      muted = read(STORE_MUTE) === "1";
+      paint();
+    }
+
     paint();
+    window.addEventListener("pageshow", syncSound);
+    window.addEventListener("storage", function (event) {
+      if (event.key === STORE_MUTE) syncSound();
+    });
 
     btn.addEventListener("click", function () {
       muted = !muted;
@@ -103,87 +111,16 @@
     });
   }
 
-  /* ------------------------------------------------------------------ toast */
-
-  var toastTimer;
-
-  function toast(message) {
-    var el = document.getElementById("toast");
-    if (!el) return;
-
-    el.textContent = message;
-    el.classList.add("is-visible");
-
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () {
-      el.classList.remove("is-visible");
-    }, 3600);
-  }
-
-  /* --------------------------------------------------------- stray sheep */
-
-  function releaseSheep(count) {
-    if (reduceMotion.matches) return;
-
-    for (var i = 0; i < count; i++) {
-      (function (index) {
-        window.setTimeout(function () {
-          var sheep = document.createElement("img");
-          sheep.src = "images/sheep.png";
-          sheep.alt = "";
-          sheep.className = "stray pixel";
-          sheep.style.bottom = 10 + Math.random() * 90 + "px";
-          sheep.style.animationDuration = 6 + Math.random() * 5 + "s";
-          document.body.appendChild(sheep);
-          sheep.addEventListener("animationend", function () {
-            sheep.remove();
-          });
-        }, index * 450);
-      })(i);
-    }
-  }
-
   /* ------------------------------------------------------- the main sheep */
-
-  var MILESTONES = [
-    { at: 10, say: "Ten beehs. Yer gettin' the hang o' this." },
-    { at: 25, say: "Five an' twenty. Me throat's a touch dry, mind." },
-    { at: 50, say: "Fifty! Half a hundred. Word's spreadin' round the field." },
-    { at: 100, say: "A hundred beehs. Yer officially flock now. Welcome." },
-    { at: 250, say: "Two hundred an' fifty. Have ya nowt else on today?" },
-    { at: 500, say: "Five hundred. I'm honestly a wee bit worried about ya." },
-    { at: 1000, say: "A thousand. Ya magnificent, stubborn creature. Beeh." }
-  ];
 
   function initSheep() {
     var button = document.getElementById("sheep-button");
     var image = document.getElementById("sheep-image");
-    var counter = document.getElementById("counter");
-    var value = document.getElementById("counter-value");
     var audio = document.getElementById("beeh");
 
-    if (!button || !image || !value) return;
-
-    var count = parseInt(read(STORE_BEEHS), 10);
-    if (isNaN(count) || count < 0) count = 0;
-
-    var seen = count; /* don't re-announce milestones already passed */
-
-    function paint() {
-      value.textContent = count.toLocaleString("en-GB");
-      button.setAttribute(
-        "aria-label",
-        "Beeh at the sheep. " + count + " beehs so far."
-      );
-    }
-
-    paint();
+    if (!button || !image) return;
 
     button.addEventListener("click", function () {
-      count += 1;
-      write(STORE_BEEHS, String(count));
-      paint();
-
       if (audio && !muted) {
         /* Seeking throws if the file never loaded (404, or a
            `media-src` CSP blocking it). Never let that stop the jump. */
@@ -204,21 +141,6 @@
         image.classList.remove("jump");
         void image.offsetWidth; /* restart the animation */
         image.classList.add("jump");
-
-        if (counter) {
-          counter.classList.remove("is-popped");
-          void counter.offsetWidth;
-          counter.classList.add("is-popped");
-        }
-      }
-
-      for (var i = 0; i < MILESTONES.length; i++) {
-        var m = MILESTONES[i];
-        if (count === m.at && seen < m.at) {
-          toast(m.say);
-          releaseSheep(Math.min(3 + i, 7));
-          break;
-        }
       }
     });
 
@@ -240,6 +162,10 @@
         return document.querySelector(link.getAttribute("href"));
       })
       .filter(Boolean);
+
+    // The hero has no matching menu item, so it clears the previous highlight.
+    var hero = document.getElementById("top");
+    if (hero) sections.push(hero);
 
     var spy = new IntersectionObserver(
       function (entries) {

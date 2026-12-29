@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<link rel="stylesheet" href="css/sheepstyle.css" />
+<link rel="stylesheet" href="css/sheepstyle.css?v=52f03890" />
 
 <!-- Set the pasture's lighting before first paint, so nowt flashes white. -->
 <script src="js/theme-init.js"></script>
@@ -37,7 +37,8 @@
     </a>
 
     <nav class="nav" aria-label="Sections">
-      <a href="#projects">Projects</a>
+      <a href="#projects">Apps</a>
+      <a href="#games">Games</a>
       <a href="#marks">Marks</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -78,10 +79,12 @@
           <img class="pixel" id="sheep-image" src="images/coolersheep.gif" alt="The Cooler Sheep. Give it a prod." />
         </button>
 
-        <p class="counter" id="counter">
-          <span class="counter__value" id="counter-value">0</span>
-          <span class="counter__label">beehs</span>
-        </p>
+        <a class="btn btn--primary play-link" href="play/" aria-label="Play The Great Sheep Escape">
+          <svg width="18" height="20" viewBox="0 0 9 10" fill="currentColor" aria-hidden="true">
+            <path d="M0 0h2v1h2v1h2v1h2v1h1v2H8v1H6v1H4v1H2v1H0z"/>
+          </svg>
+          Play
+        </a>
       </div>
     </div>
   </section>
@@ -90,7 +93,7 @@
   <section class="section section--tint" id="projects">
     <div class="wrap">
       <header class="section__head reveal">
-        <h2>Things I've built</h2>
+        <h2>Apps</h2>
         <p>
           Every one o' these started as an itch I couldn't reach. Some are proper
           grown-up software. One counts to a million. I'll let ya guess which.
@@ -99,31 +102,60 @@
 
       <ul class="cards">
 
-        <li class="card reveal">
-          <div class="card__top">
-            <span class="card__logo"><img src="images/projects/mindflowr.png" alt="" /></span>
-            <div>
-              <h3>MindFlowr</h3>
-              <p class="card__meta">Web app · PWA</p>
+        <li class="card--lead">
+          <a class="project-link" href="https://nightjardraft.com/" target="_blank" rel="noopener" aria-labelledby="nightjar-title">
+            <div class="card reveal">
+              <div class="card__top">
+                <span class="card__logo"><img src="images/projects/nightjar.svg" alt="" /></span>
+                <div>
+                  <h3 id="nightjar-title">Nightjar Draft</h3>
+                  <p class="card__meta">Web app · Writing studio</p>
+                </div>
+              </div>
+              <div class="card__body">
+                <p>
+                  Got a book, a screenplay or a whole series rattlin' round yer head?
+                  Plot it out, write it scene by scene an' keep yer notes, characters
+                  an' earlier drafts close at hand. Works offline, too.
+                </p>
+              </div>
+              <ul class="tags">
+                <li>books</li><li>screenplays</li><li>offline</li><li>collaboration</li>
+              </ul>
+              <span class="card__link">Open Nightjar Draft</span>
             </div>
-          </div>
-          <div class="card__body">
-            <p>
-              An endless field for yer thoughts. Drag a bud off a topic an' watch a
-              subtopic sprout; drop it on another an' the two are tied together.
-              Everythin' stays in yer own browser 'less ya deliberately open the gate
-              an' invite a mate in over peer-to-peer. No accounts, no snoopin'.
-            </p>
-          </div>
-          <ul class="tags">
-            <li>mind maps</li><li>offline</li><li>P2P collab</li><li>IndexedDB</li>
-          </ul>
-          <a class="card__link" href="https://mindflowr.app/" target="_blank" rel="noopener">mindflowr.app</a>
+          </a>
+        </li>
+
+        <li>
+          <a class="project-link" href="https://mindflowr.app/" target="_blank" rel="noopener" aria-labelledby="mindflowr-title">
+            <div class="card reveal">
+              <div class="card__top">
+                <span class="card__logo"><img src="images/projects/mindflowr.png" alt="" /></span>
+                <div>
+                  <h3 id="mindflowr-title">MindFlowr</h3>
+                  <p class="card__meta">Web app · PWA</p>
+                </div>
+              </div>
+              <div class="card__body">
+                <p>
+                  An endless field for yer thoughts. Drag a bud off a topic an' watch a
+                  subtopic sprout; drop it on another an' the two are tied together.
+                  Everythin' stays in yer own browser 'less ya deliberately open the gate
+                  an' invite a mate in over peer-to-peer. No accounts, no snoopin'.
+                </p>
+              </div>
+              <ul class="tags">
+                <li>mind maps</li><li>offline</li><li>P2P collab</li><li>IndexedDB</li>
+              </ul>
+              <span class="card__link">mindflowr.app</span>
+            </div>
+          </a>
         </li>
 
         <li class="card reveal">
           <div class="card__top">
-            <span class="card__logo"><img src="images/projects/siteowl.svg" alt="" /></span>
+            <span class="card__logo siteowl-logo"><img src="images/projects/siteowl.svg?v=c4dbd98b" alt="" /></span>
             <div>
               <h3>SiteOwl</h3>
               <p class="card__meta">SaaS · Uptime monitorin'</p>
@@ -131,82 +163,168 @@
           </div>
           <div class="card__body">
             <p>
-              An owl what never blinks. It watches yer websites an' APIs round the
-              clock, keeps a tally o' every incident, an' hoots straight into yer
-              inbox the moment somethin' keels over. Runs happily on plain old shared
-              hostin' — no daemons, no fuss.
+              An owl what never blinks. I'm teachin' it to watch yer websites
+              an' APIs round the clock, keep a tally o' every incident an' hoot
+              straight into yer inbox the moment somethin' keels over.
             </p>
           </div>
           <ul class="tags">
             <li>PHP 8.3</li><li>MySQL</li><li>incidents</li><li>alerts</li>
           </ul>
-          <a class="card__link" href="https://siteowl.eu" target="_blank" rel="noopener">siteowl.eu</a>
+          <span class="card__status">In development</span>
         </li>
 
-        <li class="card reveal">
-          <div class="card__top">
-            <span class="card__logo"><img src="images/projects/woolkey.png" alt="" /></span>
-            <div>
-              <h3>WoolKey</h3>
-              <p class="card__meta">Web app · Password generator</p>
+        <li>
+          <a class="project-link" href="https://woolkey.com" target="_blank" rel="noopener" aria-labelledby="woolkey-title">
+            <div class="card reveal">
+              <div class="card__top">
+                <span class="card__logo"><img src="images/projects/woolkey.png" alt="" /></span>
+                <div>
+                  <h3 id="woolkey-title">WoolKey</h3>
+                  <p class="card__meta">Web app · Password generator</p>
+                </div>
+              </div>
+              <div class="card__body">
+                <p>
+                  Strong passwords, spun thick as winter wool. Every one is made right
+                  there in yer own browser an' nary a single one wanders off to a server.
+                  There's anonymous secret sharing an' all, for them who need simply share someth'n with ya herd'.
+                </p>
+              </div>
+              <ul class="tags">
+                <li>crypto</li><li>PWA</li><li>agent API</li><li>no server</li>
+              </ul>
+              <span class="card__link">woolkey.com</span>
             </div>
+          </a>
+        </li>
+
+        <li>
+          <a class="project-link" href="https://play.google.com/store/apps/details?id=com.coolersheep.millionTracker" target="_blank" rel="noopener" aria-labelledby="milliontracker-title">
+            <div class="card reveal">
+              <div class="card__top">
+                <span class="card__logo"><img src="images/projects/milliontracker.png" alt="" /></span>
+                <div>
+                  <h3 id="milliontracker-title">MillionTracker</h3>
+                  <p class="card__meta">Android · Silly but honest</p>
+                </div>
+              </div>
+              <div class="card__body">
+                <p>
+                  Count. To a million. That's the whole of it, an' I'll not pretend
+                  otherwise. Yer tally is kept safe on yer own device, so shuttin' the app
+                  costs ya nowt, an' there's a proper celebration waitin' at the end.
+                  Should ya get there, do write in. I'd dearly like to know.
+                </p>
+              </div>
+              <ul class="tags">
+                <li>React Native</li><li>Expo</li><li>TypeScript</li><li>offline</li>
+              </ul>
+              <span class="card__link">Get it on Google Play</span>
+            </div>
+          </a>
+        </li>
+
+        <li>
+          <a class="project-link" href="https://billmeister.io" target="_blank" rel="noopener" aria-labelledby="billmeister-title">
+            <div class="card reveal">
+              <div class="card__top">
+                <span class="card__logo"><img class="pixel" src="images/projects/hat-icon.svg" alt="" /></span>
+                <div>
+                  <h3 id="billmeister-title">BillMeister</h3>
+                  <p class="card__meta">Platform · Financial wellbein'</p>
+                </div>
+              </div>
+              <div class="card__body">
+                <p>
+                  A calmer way o' lookin' at yer money, built browser-first. Website, CMS,
+                  API, translations an' design system all grazin' in the one paddock. This
+                  is the big serious one — I wore a tie for it an' everythin'.
+                </p>
+              </div>
+              <ul class="tags">
+                <li>Next.js</li><li>Payload CMS</li><li>React</li><li>PostgreSQL</li>
+              </ul>
+              <span class="card__link">billmeister.io</span>
+            </div>
+          </a>
+        </li>
+
+        <li>
+          <a class="project-link" href="https://www.makeityap.com/" target="_blank" rel="noopener" aria-labelledby="makeityap-title">
+            <div class="card reveal">
+              <div class="card__top">
+                <span class="card__logo"><img src="images/projects/makeityap.svg" alt="" /></span>
+                <div>
+                  <h3 id="makeityap-title">MakeItYap</h3>
+                  <p class="card__meta">Windows app · Text to speech</p>
+                </div>
+              </div>
+              <div class="card__body">
+                <p>
+                  Give yer words a voice. Turn a script into an AI voiceover for yer
+                  next video, podcast, or whatever ya've got brewin'. Pick a voice,
+                  make it yap, an' export the audio for yer project — all from a wee
+                  Windows app.
+                </p>
+              </div>
+              <ul class="tags">
+                <li>text to speech</li><li>AI voices</li><li>Windows</li>
+              </ul>
+              <span class="card__link">makeityap.com</span>
+            </div>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- =============================================================== games -->
+  <section class="section" id="games">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <h2>Games</h2>
+      </header>
+
+      <ul class="cards games">
+        <li>
+          <a class="project-link" href="https://getduckhunt.com/" target="_blank" rel="noopener" aria-labelledby="duckshot-visit">
+            <div class="card game reveal">
+              <div class="game__frame">
+                <img src="images/projects/duckhunt.webp" width="1600" height="900"
+                     loading="lazy" alt="A hunter looks out through the reeds as the sun rises over the marsh." />
+              </div>
+              <div class="game__copy">
+                <div class="game__heading">
+                  <h3>DuckShot</h3>
+                  <span class="card__status" id="duckshot-visit">Visit DuckShot <span aria-hidden="true">↗</span></span>
+                </div>
+                <p>
+                  Settle in among the reeds at first light. Follow the flock across
+                  the marsh, take yer shot an' watch it back in slow motion.
+                </p>
+              </div>
+            </div>
+          </a>
+        </li>
+
+        <li class="card game reveal">
+          <div class="game__frame">
+            <img class="game__railway" src="images/projects/riverfold.webp" width="1600" height="900"
+                 loading="lazy" alt="Two trains on parallel tracks beside a river in the countryside." />
           </div>
-          <div class="card__body">
+          <div class="game__copy">
+            <div class="game__heading">
+              <h3>Riverfold</h3>
+              <span class="card__status">In development</span>
+            </div>
             <p>
-              Strong passwords, spun thick as winter wool. Every one is made right
-              there in yer own browser an' nary a single one wanders off to a server.
-              There's anonymous secret sharing an' all, for them who need simply share someth'n with ya herd'.
+              Lay yer first stretch o' track between two wee towns. Set the signals,
+              send a train down the valley an' watch the towns grow along the line.
             </p>
           </div>
-          <ul class="tags">
-            <li>crypto</li><li>PWA</li><li>agent API</li><li>no server</li>
-          </ul>
-          <a class="card__link" href="https://woolkey.com" target="_blank" rel="noopener">woolkey.com</a>
         </li>
-
-        <li class="card reveal">
-          <div class="card__top">
-            <span class="card__logo"><img src="images/projects/milliontracker.png" alt="" /></span>
-            <div>
-              <h3>MillionTracker</h3>
-              <p class="card__meta">Android · Silly but honest</p>
-            </div>
-          </div>
-          <div class="card__body">
-            <p>
-              Count. To a million. That's the whole of it, an' I'll not pretend
-              otherwise. Yer tally is kept safe on yer own device, so shuttin' the app
-              costs ya nowt, an' there's a proper celebration waitin' at the end.
-              Should ya get there, do write in. I'd dearly like to know.
-            </p>
-          </div>
-          <ul class="tags">
-            <li>React Native</li><li>Expo</li><li>TypeScript</li><li>offline</li>
-          </ul>
-          <a class="card__link" href="https://play.google.com/store/apps/details?id=com.coolersheep.millionTracker" target="_blank" rel="noopener">Get it on Google Play</a>
-        </li>
-
-        <li class="card reveal">
-          <div class="card__top">
-            <span class="card__logo"><img class="pixel" src="images/projects/billmeister.svg" alt="" /></span>
-            <div>
-              <h3>BillMeister</h3>
-              <p class="card__meta">Platform · Financial wellbein'</p>
-            </div>
-          </div>
-          <div class="card__body">
-            <p>
-              A calmer way o' lookin' at yer money, built browser-first. Website, CMS,
-              API, translations an' design system all grazin' in the one paddock. This
-              is the big serious one — I wore a tie for it an' everythin'.
-            </p>
-          </div>
-          <ul class="tags">
-            <li>Next.js</li><li>Payload CMS</li><li>React</li><li>PostgreSQL</li>
-          </ul>
-          <a class="card__link" href="https://billmeister.io" target="_blank" rel="noopener">billmeister.io</a>
-        </li>
-
       </ul>
     </div>
   </section>
@@ -225,61 +343,73 @@
       <ul class="logo-grid">
 
         <li>
-          <figure class="logo-tile reveal">
-            <img class="pixel" src="images/coolersheep.png" alt="The Cooler Sheep logo" />
-            <figcaption>Cooler Sheep</figcaption>
-          </figure>
+          <a class="project-link" href="#top" aria-labelledby="coolersheep-caption">
+            <figure class="logo-tile reveal">
+              <img class="pixel" src="images/coolersheep.png" alt="The Cooler Sheep logo" />
+              <figcaption id="coolersheep-caption">Cooler Sheep</figcaption>
+            </figure>
+          </a>
         </li>
 
         <li>
           <figure class="logo-tile reveal">
-            <img src="images/projects/siteowl.svg" alt="The SiteOwl logo" />
+            <img class="siteowl-logo" src="images/projects/siteowl.svg?v=c4dbd98b" alt="The SiteOwl logo" />
             <figcaption>SiteOwl</figcaption>
           </figure>
         </li>
 
         <li>
-          <figure class="logo-tile reveal">
-            <img src="images/projects/woolkey.png" alt="The WoolKey logo" />
-            <figcaption>WoolKey</figcaption>
-          </figure>
+          <a class="project-link" href="https://woolkey.com" target="_blank" rel="noopener" aria-labelledby="woolkey-caption">
+            <figure class="logo-tile reveal">
+              <img src="images/projects/woolkey.png" alt="The WoolKey logo" />
+              <figcaption id="woolkey-caption">WoolKey</figcaption>
+            </figure>
+          </a>
         </li>
 
         <li>
-          <figure class="logo-tile reveal">
-            <img src="images/projects/milliontracker.png" alt="The MillionTracker logo" />
-            <figcaption>MillionTracker</figcaption>
-          </figure>
+          <a class="project-link" href="https://play.google.com/store/apps/details?id=com.coolersheep.millionTracker" target="_blank" rel="noopener" aria-labelledby="milliontracker-caption">
+            <figure class="logo-tile reveal">
+              <img src="images/projects/milliontracker.png" alt="The MillionTracker logo" />
+              <figcaption id="milliontracker-caption">MillionTracker</figcaption>
+            </figure>
+          </a>
         </li>
 
         <li>
-          <figure class="logo-tile reveal">
-            <img src="images/projects/mindflowr.png" alt="The MindFlowr logo" />
-            <figcaption>MindFlowr</figcaption>
-          </figure>
-        </li>
-
-        <!-- Empty pens, waitin' on artwork. Swap the <figure> for the pattern
-             above once ya drop a file into images/logos/. -->
-        <li>
-          <figure class="logo-tile logo-tile--empty reveal">
-            <img class="pixel sheep-ghost" src="images/sheep.png" alt="" />
-            <figcaption>Empty pen</figcaption>
-          </figure>
+          <a class="project-link" href="https://mindflowr.app/" target="_blank" rel="noopener" aria-labelledby="mindflowr-caption">
+            <figure class="logo-tile reveal">
+              <img src="images/projects/mindflowr.png" alt="The MindFlowr logo" />
+              <figcaption id="mindflowr-caption">MindFlowr</figcaption>
+            </figure>
+          </a>
         </li>
 
         <li>
-          <figure class="logo-tile logo-tile--empty reveal">
-            <img class="pixel sheep-ghost" src="images/sheep.png" alt="" />
-            <figcaption>Empty pen</figcaption>
-          </figure>
+          <a class="project-link" href="https://www.makeityap.com/" target="_blank" rel="noopener" aria-labelledby="makeityap-caption">
+            <figure class="logo-tile reveal">
+              <img src="images/projects/makeityap.svg" alt="The MakeItYap logo" />
+              <figcaption id="makeityap-caption">MakeItYap</figcaption>
+            </figure>
+          </a>
         </li>
 
         <li>
-          <figure class="logo-tile logo-tile--empty reveal">
-            <img class="pixel sheep-ghost" src="images/sheep.png" alt="" />
-            <figcaption>Empty pen</figcaption>
-          </figure>
+          <a class="project-link" href="https://nightjardraft.com/" target="_blank" rel="noopener" aria-labelledby="nightjar-caption">
+            <figure class="logo-tile reveal">
+              <img src="images/projects/nightjar.svg" alt="The Nightjar Draft bird" />
+              <figcaption id="nightjar-caption">Nightjar Draft</figcaption>
+            </figure>
+          </a>
+        </li>
+
+        <li>
+          <a class="project-link" href="https://getduckhunt.com/" target="_blank" rel="noopener" aria-labelledby="duckshot-caption">
+            <figure class="logo-tile reveal">
+              <img src="images/projects/duckhunt-mallard.svg?v=e25fdfdd" alt="The DuckShot mallard" />
+              <figcaption id="duckshot-caption">DuckShot</figcaption>
+            </figure>
+          </a>
         </li>
 
       </ul>
@@ -349,7 +479,7 @@
         <a class="btn btn--primary" data-email data-email-text href="#">support@coolersheep.com</a>
         <a class="btn" href="https://mindflowr.app/" target="_blank" rel="noopener">MindFlowr</a>
         <a class="btn" href="https://woolkey.com" target="_blank" rel="noopener">WoolKey</a>
-        <a class="btn" href="https://siteowl.app" target="_blank" rel="noopener">SiteOwl</a>
+        <a class="btn" href="https://nightjardraft.com/" target="_blank" rel="noopener">Nightjar Draft</a>
       </div>
     </div>
   </section>
@@ -368,8 +498,6 @@
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="js/sheep.js"></script>
+<script src="js/sheep.js?v=fb150be2"></script>
 </body>
 </html>
